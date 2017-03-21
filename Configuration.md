@@ -1,4 +1,3 @@
-## Configuration
 ### Install Through Composer
 ```
 composer require tucker-eric/eloquentfilter
