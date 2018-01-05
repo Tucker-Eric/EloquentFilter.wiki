@@ -42,7 +42,7 @@ Input used to filter:
 
 ```php
 $input = [
-	'industry' 		   => '5',
+    'industry'         => '5',
     'potential_volume' => '10000'
 ];
 ```
@@ -54,7 +54,7 @@ Both methods will invoke a setup query on the relationship that will be called E
 ```php
 class UserFilter extends ModelFilter
 {
-	public function clientsSetup($query)
+    public function clientsSetup($query)
     {
     	return $query->hasRevenue();
     }
@@ -100,7 +100,8 @@ class UserFilter extends ModelFilter
 
 Or you can even pass a closure as the second argument which will inject an instance of the related model's query builder like:
 ```php
-	$this->related('clients', function($query) use ($id) {
+    $this->related('clients', function($query) use ($id)
+    {
     	return $query->where('industry_id', $id);
     });
 ```
@@ -120,7 +121,7 @@ This is helpful when querying multiple columns on a relation's table while avoid
 ```php
 class UserFilter extends ModelFilter
 {
-	public $relations = [
+    public $relations = [
         'clients' => ['industry', 'potential_volume'],
     ];
 }
@@ -132,12 +133,12 @@ class UserFilter extends ModelFilter
 ```php
 class ClientFilter extends ModelFilter
 {
-	public $relations = [];
+    public $relations = [];
 
     public function industry($id)
     {
     	return $this->where('industry_id', $id);
-	}
+    }
     
     public function potentialVolume($volume)
     {
@@ -152,12 +153,12 @@ If the following array is passed to the `filter()` method:
 
 ```php
 [
-	'name' 		 		=> 'er',
-    'last_name'  		=> ''
-    'company_id' 		=> 2,
-    'roles'      		=> [1,4,7],
-    'industry'   		=> 5,
-    'potential_volume' => '10000'
+    'name'                      => 'er',
+    'last_name'                 => ''
+    'company_id'                => 2,
+    'roles'                     => [1,4,7],
+    'industry'                  => 5,
+    'potential_volume'          => '10000'
 ]
 ```
 
@@ -170,7 +171,7 @@ use EloquentFilter\ModelFilter;
 
 class UserFilter extends ModelFilter
 {
-	public $relations = [
+    public $relations = [
         'clients' => ['industry'],
     ];
     
@@ -179,7 +180,7 @@ class UserFilter extends ModelFilter
     	return $query->hasRevenue();
     }
 
-	public function name($name)
+    public function name($name)
     {
     	return $this->where(function($q)
         {
