@@ -14,9 +14,9 @@ To define methods for the following input:
 
 ```php
 [
-	'company_id'   => 5,
-	'name'         => 'Tuck',
-	'mobile_phone' => '888555'
+    'company_id'   => 5,
+    'name'         => 'Tuck',
+    'mobile_phone' => '888555'
 ]
 ```
 
@@ -25,7 +25,7 @@ You would use the following methods:
 ```php
 class UserFilter extends ModelFilter
 {
-	// This will filter 'company_id' OR 'company'
+    // This will filter 'company_id' OR 'company'
     public function company($id)
     {
         return $this->where('company_id', $id);
@@ -33,8 +33,7 @@ class UserFilter extends ModelFilter
 
     public function name($name)
     {
-        return $this->where(function($q) use ($name)
-        {
+        return $this->where(function($q) use ($name) {
             return $q->where('first_name', 'LIKE', "%$name%")
                 ->orWhere('last_name', 'LIKE', "%$name%");
         });
@@ -45,15 +44,14 @@ class UserFilter extends ModelFilter
         return $this->where('mobile_phone', 'LIKE', "$phone%");
     }
 
-	public function setup()
+    public function setup()
     {
         $this->onlyShowDeletedForAdmins();
     }
 
     public function onlyShowDeletedForAdmins()
     {
-        if(Auth::user()->isAdmin())
-        {
+        if(Auth::user()->isAdmin()) {
             $this->withTrashed();
         }
     }
@@ -101,7 +99,7 @@ This gives you access to the `filter()` method that accepts an array of input:
 ```php
 class UserController extends Controller
 {
-	public function index(Request $request)
+    public function index(Request $request)
     {
         return User::filter($request->all())->get();
     }
