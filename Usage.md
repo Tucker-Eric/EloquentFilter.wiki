@@ -25,6 +25,8 @@ You would use the following methods:
 ```php
 class UserFilter extends ModelFilter
 {
+    protected $blacklist = ['secretMethod'];
+
     // This will filter 'company_id' OR 'company'
     public function company($id)
     {
@@ -54,6 +56,11 @@ class UserFilter extends ModelFilter
         if(Auth::user()->isAdmin()) {
             $this->withTrashed();
         }
+    }
+    
+    public function secretMethod($secretParameter)
+    {
+        return $this->where('some_column', true);
     }
 }
 ```
